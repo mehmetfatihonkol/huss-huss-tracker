@@ -10,7 +10,6 @@ Flick a hand, whip both arms to one side or hit a full **dab** at your webcam, a
 
 <p align="center"><img src="assets/demo.gif" width="560" alt="Body and finger tracking: both hands go up and the hand skeletons lock on."></p>
 
-> 🇹🇷 Türkçe açıklama aşağıda. Bu repo, [@thefatihonkol](https://www.instagram.com/thefatihonkol/) Instagram videosundaki "HUSS dedektörü"nün kodu.
 
 ## Quick start
 
@@ -127,30 +126,6 @@ The tests feed synthetic poses and hands (dabs, sweeps, jitter, walking, lost tr
 ## Credits
 
 Inspired by [zoe.overflow](https://www.instagram.com/zoe.overflow/)'s "huss huss" dab-tracking reel ([zoeRam1/husshuss](https://github.com/zoeRam1/husshuss)). This is an independent rewrite with its own detection, effects and the fingertip frame.
-
----
-
-## 🇹🇷 Türkçe
-
-Webcam'e elini savur, iki kolunu bir yana savur ya da **dab** at: ekranda **HUSS** patlasın ve "huss" sesi çalsın. Parmak uçlarını birleştirip ellerini ayırınca da aralarında filtreli bir **çerçeve** açılıyor. Python, MediaPipe ve OpenCV ile, laptopta canlı ~30 FPS.
-
-**Kurulum ve çalıştırma:** `pip install -r requirements.txt` → `python run.py`. Windows'ta `run.bat`'a çift tıklaman da yeterli. İlk açılışta poz ve el modelleri (~17 MB) bir kere iner, sonra internet gerekmez.
-
-**Hareketler:**
-- **El savurma:** Bir elini hızlıca herhangi bir yöne savur. Laptop başında otururken de çalışır.
-- **Yarım dab:** İki kolu birlikte aynı yöne savur.
-- **Dab:** Bir kol çapraz yukarı düz, diğer kolun önkolu yüzünün önünde. Büyük **HUSS!**, parçacık patlaması ve renk flaşı.
-- **Çerçeve:** İki başparmak ve iki işaret parmağının ucunu birleştir, parlayan nokta çıkınca ellerini ayır. İlk açılışta termal, sonra kaleydoskop gelir. Kapatmak için parmak uçlarını tekrar birleştir ya da ellerini indir.
-
-**Nasıl çalışıyor?** MediaPipe vücuttaki 33 noktayı buluyor. Bu noktalar omuz genişliğine göre ölçekleniyor, böylece kameraya yakın ya da uzak durmak sonucu değiştirmiyor. Bileklerin son ~0,45 saniyedeki hızına ve aldığı yola bakılarak dab, yarım dab ve el savurma ayırt ediliyor. Bir hareket hiçbir zaman iki kere sayılmıyor. El modeli parmak başına 21 nokta veriyor; dört parmak ucu çerçevenin köşeleri oluyor ve filtre sadece çerçevenin içine uygulanıyor.
-
-**Tuşlar:** `R` kayıt, `M` ses, `D` detay (FPS), `K` kamera ayarları, `Q` çıkış.
-
-**Ayarlar:** HUSS zor çıkıyorsa `python run.py --flick-speed 1.4 --flick-distance 0.22`, kendiliğinden çıkıyorsa sayıları büyüt. Sadece gerçek dab'ler saysın istersen `--no-flick`.
-
-**FPS düşükse:** `D`'ye bas. Kamera hızı 25'in altındaysa sebep neredeyse her zaman ışık. Odayı aydınlat, `K` ile "Low light compensation"ı kapat ya da `--exposure -5` kullan.
-
-**Ses:** `sounds/` klasörüne kendi kısa `.wav` dosyalarını at, her HUSS'ta sırayla çalarlar.
 
 ## License
 
